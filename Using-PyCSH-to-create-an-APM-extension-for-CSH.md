@@ -32,3 +32,26 @@ def main() -> None:
     _inform("mig selv")
 
 ```
+
+Extending an existing slash command:
+
+```
+_original_reboot = pycsh.SlashCommand("reboot")
+
+def reboot(*args: tuple[str]) -> None:
+    reboot_self = False
+    if '-n' in args and args[args.index('-n' + 1)] == '0':
+        reboot_self = True
+    elif args[0] == '0':
+        reboot_self = True
+
+    
+    if reboot_self:
+        # Refuse to reboot node 0
+        print("Refusing to reboot self")
+    else:
+        # Execute original (overridden) command, with whatever arguments we were given
+        _original_reboot(*args)
+
+_reboot = pycsh.PythonSlashCommand("reboot", reboot, _original_reboot.args)
+```
