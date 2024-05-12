@@ -1,4 +1,4 @@
-Example APM for CSH made using PyCSH
+## Example APM for CSH made using PyCSH
 
 ```
 """ Python APM test """
@@ -33,7 +33,29 @@ def main() -> None:
 
 ```
 
-Extending an existing slash command:
+## Extending an existing slash command:
+
+```
+_original_command = pycsh.SlashCommand(<COMMAND NAME>)
+
+def command(*args: tuple[str]) -> None:
+    """ This is Python command that extends an existing command """
+
+    # ... Extend original command here ...
+
+    # Extending command may of course opt out of calling the original.
+    if <GUARD CLAUSE>:
+        return
+
+    # Call the original slash command, with whatever argument we received.
+    _original_reboot(*args)
+
+    # ... Perhaps do something after the original command has executed ...
+
+_command = pycsh.PythonSlashCommand(<COMMAND NAME>, command, _original_command.args)
+```
+
+Here is a concrete example
 
 ```
 _original_reboot = pycsh.SlashCommand("reboot")
@@ -55,3 +77,4 @@ def reboot(*args: tuple[str]) -> None:
 
 _reboot = pycsh.PythonSlashCommand("reboot", reboot, _original_reboot.args)
 ```
+
